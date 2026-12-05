@@ -14,3 +14,10 @@ Record the following for each new asset donch forget
 - Licence 
 - Required attribution
 - Modifications
+
+## Quaternius Modular SciFi MegaKit
+
+Edition : Standard
+Creator: Queternius
+Source: https://quaternius.itch.io/modular-sci-fi-megakit
+License: CC0 1.0

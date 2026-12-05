@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dtbljio7cu0qs"]
 
 [ext_resource type="Script" uid="uid://btp7kqqo60wav" path="res://components/interactable/interactable.gd" id="1_itw0a"]
+[ext_resource type="Script" uid="uid://v130em13b1ii" path="res://testing/test_terminal.gd" id="1_ly4i3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chxeh"]
 albedo_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
@@ -31,6 +32,7 @@ transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.866
 [node name="TestTerminal" type="StaticBody3D" parent="." unique_id=360134732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -3)
 collision_layer = 9
+script = ExtResource("1_ly4i3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TestTerminal" unique_id=645733385]
 material_override = SubResource("StandardMaterial3D_chxeh")
@@ -41,4 +43,4 @@ shape = SubResource("BoxShape3D_xve50")
 
 [node name="Interactable" type="Node" parent="TestTerminal" unique_id=1281935230]
 script = ExtResource("1_itw0a")
-prompt = "Access terminal"
+prompt = "Recover test data"
