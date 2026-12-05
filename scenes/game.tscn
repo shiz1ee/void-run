@@ -1,7 +1,25 @@
 [gd_scene format=3 uid="uid://dwovy22txrdgp"]
 
+[ext_resource type="Script" uid="uid://obl864doy5sl" path="res://ui/hud/interaction_prompt.gd" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://characters/player/player.tscn" id="2_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://c0qnjgrdogsdc" path="res://audio/sfx/ui/voidrun_interact_confirm.wav" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://b4ew16cbeq3fr" path="res://ui/debug/debug_hud.tscn" id="3_iywne"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqjtg"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.0627451, 0.08627451, 0.12941177, 0.9490196)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22352941, 0.48235294, 0.5686275, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="Game" type="Node3D" unique_id=86550075]
 
@@ -11,5 +29,56 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
 
 [node name="GameUI" type="CanvasLayer" parent="." unique_id=1114453309]
+
+[node name="InteractionPrompt" type="Control" parent="GameUI" unique_id=1216176165 node_paths=PackedStringArray("player")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_iywne")
+player = NodePath("../../Player")
+
+[node name="PromptPanel" type="PanelContainer" parent="GameUI/InteractionPrompt" unique_id=1239542215]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 55.0
+offset_right = 160.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqjtg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameUI/InteractionPrompt/PromptPanel" unique_id=1722064779]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="KeyLabel" type="Label" parent="GameUI/InteractionPrompt/PromptPanel/HBoxContainer" unique_id=1885149282]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "[E]"
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="GameUI/InteractionPrompt/PromptPanel/HBoxContainer" unique_id=464444031]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.8901961, 0.9411765, 1)
+theme_override_font_sizes/font_size = 22
+text = "Access terminal"
+vertical_alignment = 1
+
+[node name="ConfirmSound" type="AudioStreamPlayer" parent="GameUI/InteractionPrompt" unique_id=456823583]
+stream = ExtResource("2_lnu2h")
+volume_db = -8.0
 
 [node name="DebugHUD" parent="." unique_id=314972933 instance=ExtResource("3_iywne")]

@@ -24,6 +24,10 @@ transform = Transform3D(-0.34067905, -0.011383478, -0.041357283, -0.0137864, 0.3
 unique_name_in_owner = true
 transform = Transform3D(1, -2.842171e-14, 4.5474735e-13, 0, 1, 0, 0, 0, 1, 0.44121912, -0.15855193, -0.7121651)
 
+[node name="InteractionRay" type="RayCast3D" parent="Camera3D" unique_id=1396177761]
+target_position = Vector3(0, 0, -3)
+collision_mask = 9
+
 [node name="Reticle" type="TextureRect" parent="." unique_id=1827027508]
 anchors_preset = 8
 anchor_left = 0.5

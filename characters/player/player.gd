@@ -1,6 +1,7 @@
+class_name PioneerPlayer
 extends CharacterBody3D
 
-
+#region
 const SPEED = 5.0
 const SPRINT_SPEED = 8.0
 const JUMP_VELOCITY = 8.0
@@ -17,9 +18,15 @@ const DECELERATION = 45.0
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 
+@onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
+
+signal interaction_succeeded
+#endregion
+
 func _ready():
 	add_to_group("player")
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	interaction_ray.add_exception(self)
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -98,6 +105,9 @@ func _physics_process(delta: float):
 
 	if Input.is_action_just_pressed("shoot"):
 		shoot_bullet()
+	
+	if Input.is_action_just_pressed("interact"):
+		try_interact()
 
 func shoot_bullet():
 	const BULLET_3D = preload("uid://3mfvaiv0rjuq")
@@ -117,3 +127,24 @@ func spawn_at(spawn_transform: Transform3D) -> void:
 	%Camera3D.fov = NORMAL_FOV
 	
 	reset_physics_interpolation()
+
+func get_interactable() -> Interactable:
+	if not interaction_ray.is_colliding():
+		return null
+	
+	var collider = interaction_ray.get_collider()
+	
+	if collider is Node:
+		var component = collider.get_node_or_null(
+			"Interactable"
+		) as Interactable
+		
+		if component != null and component.enabled:
+			return component
+	return null
+
+func try_interact() -> void:
+	var target = get_interactable()
+	
+	if target != null and target.interact():
+		interaction_succeeded.emit()
