@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://byih2f8w2jxi0"]
+
+[ext_resource type="Shader" uid="uid://dnu4j1nmy8qd0" path="res://shaders/hologram/hologram.gdshader" id="1_200vq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_200vq")
+shader_parameter/hologram_color = Color(0.16, 0.91, 0.95, 1)
+shader_parameter/opacity = 0.18000000855
+shader_parameter/brightness = 0.800000038
+shader_parameter/scanline_count = 40.00000152
+shader_parameter/scan_speed = 0.5
+shader_parameter/fresnel_power = 5.00000021375
+shader_parameter/hover_amount = 0.08
+shader_parameter/hover_speed = 2.0
