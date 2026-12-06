@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b74taj8abjunk"
-path.s3tc="res://.godot/imported/T_Trim_01_BaseColor_Red.png-6d8c89f9d555bbe953336c3475ccd9f2.s3tc.ctex"
+path="res://.godot/imported/T_Trim_01_BaseColor_Red.png-6d8c89f9d555bbe953336c3475ccd9f2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/architecture/quaternies/modules/T_Trim_01_BaseColor_Red.png"
-dest_files=["res://.godot/imported/T_Trim_01_BaseColor_Red.png-6d8c89f9d555bbe953336c3475ccd9f2.s3tc.ctex"]
+dest_files=["res://.godot/imported/T_Trim_01_BaseColor_Red.png-6d8c89f9d555bbe953336c3475ccd9f2.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
