@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://br87xblcmluwl"]
+
+[ext_resource type="PackedScene" uid="uid://cjwfppbejdd25" path="res://assets/architecture/quaternies/modules/Platform_Simple.gltf" id="1_2fvk5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cw3hl"]
+size = Vector3(4, 0.2, 4)
+
+[node name="CeilingSimple" type="StaticBody3D" unique_id=1946355965]
+
+[node name="Visual" parent="." unique_id=1602133159 instance=ExtResource("1_2fvk5")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1570766073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_cw3hl")

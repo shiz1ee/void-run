@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bue66py36hxra"]
+
+[ext_resource type="PackedScene" uid="uid://dmt1hc558r56a" path="res://objects/architecture/floors/floor_center_plate.tscn" id="1_cpp7e"]
+[ext_resource type="PackedScene" uid="uid://m20a32hsqgv3" path="res://objects/architecture/walls/wall_astra_flat.tscn" id="2_0jd7a"]
+[ext_resource type="PackedScene" uid="uid://br87xblcmluwl" path="res://objects/architecture/ceilings/ceiling_simple.tscn" id="3_6pj1n"]
+[ext_resource type="PackedScene" uid="uid://c2y44hfol8ptg" path="res://objects/architecture/doors/door_frame_square.tscn" id="3_e0rx8"]
+[ext_resource type="PackedScene" uid="uid://bkhfvqq2y8f6s" path="res://objects/architecture/walls/wall_window.tscn" id="3_ofl7u"]
+[ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://characters/player/player.tscn" id="4_0jd7a"]
+[ext_resource type="PackedScene" uid="uid://cgvdeuifmda30" path="res://objects/architecture/lighting/ceiling_light_wide.tscn" id="6_ofl7u"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oy4le"]
+
+[sub_resource type="Sky" id="Sky_7n5fy"]
+sky_material = SubResource("ProceduralSkyMaterial_oy4le")
+
+[sub_resource type="Environment" id="Environment_chxeh"]
+background_mode = 1
+background_color = Color(0.0627451, 0.08627451, 0.12941177, 1)
+sky = SubResource("Sky_7n5fy")
+ambient_light_source = 2
+ambient_light_color = Color(0.65882355, 0.73333335, 0.84705883, 1)
+ambient_light_energy = 0.35
+reflected_light_source = 2
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.5
+glow_blend_mode = 0
+
+[node name="ArchitectureTest" type="Node3D" unique_id=1820214785]
+
+[node name="Floors" type="Node3D" parent="." unique_id=425824201]
+
+[node name="Floor01" parent="Floors" unique_id=1184647053 instance=ExtResource("1_cpp7e")]
+
+[node name="Floor02" parent="Floors" unique_id=222363907 instance=ExtResource("1_cpp7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Floor03" parent="Floors" unique_id=701315384 instance=ExtResource("1_cpp7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="Walls" type="Node3D" parent="." unique_id=1616737045]
+
+[node name="LeftWall01" parent="Walls" unique_id=1197174958 instance=ExtResource("2_0jd7a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="LeftWall02" parent="Walls" unique_id=1165683724 instance=ExtResource("2_0jd7a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+
+[node name="LeftWall03" parent="Walls" unique_id=1841583283 instance=ExtResource("2_0jd7a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="RightWall01" parent="Walls" unique_id=1684385046 instance=ExtResource("2_0jd7a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 0)
+
+[node name="RightWindow01" parent="Walls" unique_id=1815675822 instance=ExtResource("3_ofl7u")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -4)
+
+[node name="RightWall03" parent="Walls" unique_id=1583410364 instance=ExtResource("2_0jd7a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -8)
+
+[node name="FrontWall" parent="Walls" unique_id=707450712 instance=ExtResource("2_0jd7a")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -10)
+
+[node name="BackWall" parent="Walls" unique_id=1646505670 instance=ExtResource("2_0jd7a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2)
+
+[node name="DoorFrameSquare" parent="Walls" unique_id=630498628 instance=ExtResource("3_e0rx8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="Ceilings" type="Node3D" parent="." unique_id=273491991]
+
+[node name="Ceiling01" parent="Ceilings" unique_id=1946355965 instance=ExtResource("3_6pj1n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="Ceiling02" parent="Ceilings" unique_id=1209793009 instance=ExtResource("3_6pj1n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -4)
+
+[node name="Ceiling03" parent="Ceilings" unique_id=1337686682 instance=ExtResource("3_6pj1n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="Lighting" type="Node3D" parent="." unique_id=2113536048]
+
+[node name="CeilingLight01" parent="Lighting" unique_id=732060505 instance=ExtResource("6_ofl7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, 0)
+
+[node name="CeilingLight02" parent="Lighting" unique_id=1439668784 instance=ExtResource("6_ofl7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -4)
+
+[node name="CeilingLight03" parent="Lighting" unique_id=1783870715 instance=ExtResource("6_ofl7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -8)
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=2054131056]
+environment = SubResource("Environment_chxeh")
+
+[node name="Player" parent="." unique_id=1565603305 instance=ExtResource("4_0jd7a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://m20a32hsqgv3"]
 
-[ext_resource type="PackedScene" uid="uid://bm45qmmyn4tvr" path="res://assets/architecture/quaternies/modules/WallAstra_Straight.gltf" id="1_tjg0t"]
+[ext_resource type="PackedScene" uid="uid://cl1cmbjf4ybiq" path="res://assets/architecture/quaternies/modules/TopSimple_Straight.gltf" id="1_tjg0t"]
 [ext_resource type="PackedScene" uid="uid://bvx5wwh807nxb" path="res://assets/architecture/quaternies/modules/WallAstra_Straight_Flat.gltf" id="2_6u142"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cw3hl"]
@@ -8,10 +8,10 @@ size = Vector3(0.2, 5, 4)
 
 [node name="WallAstraFlat" type="StaticBody3D" unique_id=1197174958]
 
-[node name="TopVisual" parent="." unique_id=1514068744 instance=ExtResource("1_tjg0t")]
+[node name="TopVisual" parent="." unique_id=1801353481 instance=ExtResource("1_tjg0t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
-[node name="WallVisual" parent="." unique_id=1136486251 instance=ExtResource("2_6u142")]
+[node name="WallVisual" parent="." unique_id=1163799335 instance=ExtResource("2_6u142")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=787563989]

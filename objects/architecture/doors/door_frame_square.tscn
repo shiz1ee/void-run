@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c2y44hfol8ptg"]
+
+[ext_resource type="PackedScene" uid="uid://br4lg7p2ur404" path="res://assets/architecture/quaternies/modules/Door_Frame_Square.gltf" id="1_0rt3y"]
+
+[node name="DoorFrameSquare" type="Node3D" unique_id=630498628]
+
+[node name="Visual" parent="." unique_id=193360578 instance=ExtResource("1_0rt3y")]

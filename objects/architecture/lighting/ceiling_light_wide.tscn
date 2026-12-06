@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cgvdeuifmda30"]
+
+[ext_resource type="PackedScene" uid="uid://ckxaqhaxi62m2" path="res://assets/architecture/quaternies/modules/Prop_Light_Wide.gltf" id="1_rc4ym"]
+
+[node name="CeilingLightWide" type="Node3D" unique_id=732060505]
+
+[node name="VisualLeft" parent="." unique_id=579092130 instance=ExtResource("1_rc4ym")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00025570393, 0, 0)
+
+[node name="VisualRight" parent="." unique_id=636118755 instance=ExtResource("1_rc4ym")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.00026009977, 0, 0)
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=180191900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+light_color = Color(0.84705883, 0.8901961, 0.9411765, 1)
+light_energy = 2.5
+omni_range = 7.0
