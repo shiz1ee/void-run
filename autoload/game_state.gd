@@ -20,17 +20,37 @@ var crystals_collected: int = 0
 var story_phase: StoryPhase = StoryPhase.AWAKENING
 var world_flags: Dictionary[StringName, bool] = {}
 var unlocked_abilities: Dictionary[StringName, bool] = {}
+var collected_crystal_ids: Array[StringName] = []
 
-func collect_crystal() -> void:
-	crystals_collected += 1
+func collect_crystal(crystal_id: StringName) -> bool:
+	if crystal_id == &"":
+		return false
+	if has_crystal(crystal_id):
+		return false
 	
-	crystal_count_changed.emit(crystals_collected, TOTAL_CRYSTALS)
+	collected_crystal_ids.append(crystal_id)
+	crystals_collected +=1
+	
+	crystal_count_changed.emit(
+		crystals_collected,
+		TOTAL_CRYSTALS
+	)
 	
 	print("Crystals: ", crystals_collected, "/", TOTAL_CRYSTALS)
+	
+	return true
+
+func has_crystal(crystal_id: StringName) -> bool:
+	return collected_crystal_ids.has(crystal_id)
 
 func reset_run() -> void:
+	collected_crystal_ids.clear()
 	crystals_collected = 0
-	crystal_count_changed.emit(crystals_collected, TOTAL_CRYSTALS)
+	
+	crystal_count_changed.emit(
+		crystals_collected,
+		TOTAL_CRYSTALS
+	)
 
 func set_story_phase(phase: StoryPhase) -> void:
 	if story_phase == phase:

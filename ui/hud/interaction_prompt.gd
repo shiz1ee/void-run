@@ -74,3 +74,11 @@ func _on_interaction_succeeded() -> void:
 		feedback_tween.kill()
 	
 	key_label.modulate = Color("#39ff88")
+	
+	feedback_tween = create_tween()
+	feedback_tween.tween_property(
+		key_label,
+		"modulate",
+		HIGHLIGHT_COLOR,
+		0.35
+	)

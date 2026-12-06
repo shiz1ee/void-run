@@ -533,18 +533,23 @@ environment = SubResource("Environment_80nbo")
 
 [node name="ControlCrystal" parent="Crystals" unique_id=1019963785 instance=ExtResource("10_twhdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 3)
+crystal_id = &"control_core"
 
 [node name="ResearchCrystal2" parent="Crystals" unique_id=1749043741 instance=ExtResource("10_twhdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.452, 4.95, -26.095)
+crystal_id = &"research_core"
 
 [node name="CargoCrystal3" parent="Crystals" unique_id=1533559386 instance=ExtResource("10_twhdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548, 0.85, -1.195)
+crystal_id = &"cargo_core"
 
 [node name="ReactorCrystal4" parent="Crystals" unique_id=287812426 instance=ExtResource("10_twhdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.452, 3.45, -3.9950001)
+crystal_id = &"reactor_core"
 
 [node name="MaintenanceCrystal5" parent="Crystals" unique_id=1474717105 instance=ExtResource("10_twhdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048, -2.15, 16.805)
+crystal_id = &"maintenance_core"
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=1266888571]
 

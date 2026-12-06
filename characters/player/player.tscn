@@ -7,6 +7,7 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7n5fy"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1565603305]
+collision_layer = 2
 script = ExtResource("1_rkbax")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1313083067]

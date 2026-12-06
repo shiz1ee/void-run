@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bkhfvqq2y8f6s" path="res://objects/architecture/walls/wall_window.tscn" id="3_ofl7u"]
 [ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://characters/player/player.tscn" id="4_0jd7a"]
 [ext_resource type="PackedScene" uid="uid://cgvdeuifmda30" path="res://objects/architecture/lighting/ceiling_light_wide.tscn" id="6_ofl7u"]
+[ext_resource type="PackedScene" uid="uid://b4ew16cbeq3fr" path="res://ui/debug/debug_hud.tscn" id="8_u63rx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oy4le"]
 
@@ -94,3 +95,5 @@ environment = SubResource("Environment_chxeh")
 
 [node name="Player" parent="." unique_id=1565603305 instance=ExtResource("4_0jd7a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="DebugHUD" parent="." unique_id=314972933 instance=ExtResource("8_u63rx")]
