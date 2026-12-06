@@ -10,8 +10,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00025570393, 0, 0)
 [node name="VisualRight" parent="." unique_id=636118755 instance=ExtResource("1_rc4ym")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.00026009977, 0, 0)
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=180191900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+[node name="Light" type="AreaLight3D" parent="." unique_id=93606866]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.2, 0)
 light_color = Color(0.84705883, 0.8901961, 0.9411765, 1)
-light_energy = 2.5
-omni_range = 7.0
+light_energy = 2.0
+light_specular = 0.4
+area_range = 7.0
+area_size = Vector2(2.3, 0.25)
