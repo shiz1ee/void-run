@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://73tvclgjobya"]
+
+[ext_resource type="Material" uid="uid://cyy6y2q11seqb" path="res://assets/materials/metal_032.tres" id="1_veojg"]
+[ext_resource type="Material" uid="uid://ow0mg1y4nvet" path="res://assets/materials/metal_plates_001.tres" id="2_l1lfr"]
+[ext_resource type="Material" uid="uid://553fndpcdnqi" path="res://assets/materials/diamond_plate_007.tres" id="3_7g3t8"]
+[ext_resource type="Material" uid="uid://bkxjqdv3orke1" path="res://assets/materials/rubber_001.tres" id="4_x4rsv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oy4le"]
+
+[sub_resource type="Sky" id="Sky_7n5fy"]
+sky_material = SubResource("ProceduralSkyMaterial_oy4le")
+
+[sub_resource type="Environment" id="Environment_chxeh"]
+background_mode = 1
+background_color = Color(0.0627451, 0.08627451, 0.12941177, 1)
+sky = SubResource("Sky_7n5fy")
+ambient_light_source = 2
+ambient_light_color = Color(0.65882355, 0.73333335, 0.84705883, 1)
+ambient_light_energy = 0.35
+reflected_light_source = 2
+tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cw3hl"]
+albedo_color = Color(0.20392157, 0.24705882, 0.3019608, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_gvg0h"]
+radius = 0.8
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chxeh"]
+albedo_color = Color(0.20392157, 0.24705882, 0.3019608, 1)
+metallic = 0.1
+roughness = 0.8
+
+[node name="VisualTest" type="Node3D" unique_id=1442278576]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=1403066759]
+environment = SubResource("Environment_chxeh")
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1246825550]
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Lighting" unique_id=1283812572]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 2, 0)
+light_color = Color(0.8901961, 0.92941177, 0.9607843, 1)
+light_energy = 0.65
+light_angular_distance = 3.0
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="Lighting" unique_id=1366637850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, 3)
+light_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
+light_energy = 2.0
+omni_range = 12.0
+
+[node name="RimLight" type="OmniLight3D" parent="Lighting" unique_id=1744205350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -2.5)
+light_color = Color(1, 0.7019608, 0.2784314, 1)
+light_energy = 3.0
+omni_range = 12.0
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1688727704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(12, 0.2, 8)
+material = SubResource("StandardMaterial3D_cw3hl")
+
+[node name="MaterialSamples" type="Node3D" parent="." unique_id=732042180]
+
+[node name="Metal032" type="MeshInstance3D" parent="MaterialSamples" unique_id=386017763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.8, 0)
+material_override = ExtResource("1_veojg")
+mesh = SubResource("SphereMesh_gvg0h")
+
+[node name="MetalPlates001" type="MeshInstance3D" parent="MaterialSamples" unique_id=1106558804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.8, 0)
+material_override = ExtResource("2_l1lfr")
+mesh = SubResource("SphereMesh_gvg0h")
+
+[node name="DiamondPlates001" type="MeshInstance3D" parent="MaterialSamples" unique_id=1104264913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.8, 0)
+material_override = ExtResource("3_7g3t8")
+mesh = SubResource("SphereMesh_gvg0h")
+
+[node name="Rubber001" type="MeshInstance3D" parent="MaterialSamples" unique_id=1997936516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.8, 0)
+material_override = ExtResource("4_x4rsv")
+mesh = SubResource("SphereMesh_gvg0h")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=662424094]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 3, 8.5)
+current = true
+fov = 65.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1512009137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -3.5)
+size = Vector3(12, 5, 0.2)
+material = SubResource("StandardMaterial3D_chxeh")
+
+[node name="LabReflectionProbe" type="ReflectionProbe" parent="." unique_id=1887494934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+max_distance = 20.0
+size = Vector3(14, 8, 10)
+box_projection = true
+enable_shadows = true

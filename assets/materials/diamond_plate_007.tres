@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://553fndpcdnqi"]
+
+[ext_resource type="Texture2D" uid="uid://dtwa8cx4qewtd" path="res://assets/textures/ambientcg/diamond_plate_007c/DiamondPlate007C_1K-PNG_Color.png" id="1_2a832"]
+[ext_resource type="Texture2D" uid="uid://b8qhdk8fmj14h" path="res://assets/textures/ambientcg/diamond_plate_007c/DiamondPlate007C_1K-PNG_AmbientOcclusion.png" id="2_qnwq6"]
+[ext_resource type="Texture2D" uid="uid://ditqlsturw4js" path="res://assets/textures/ambientcg/diamond_plate_007c/DiamondPlate007C_1K-PNG_Metalness.png" id="3_uu0yk"]
+[ext_resource type="Texture2D" uid="uid://inq7eyjen601" path="res://assets/textures/ambientcg/diamond_plate_007c/DiamondPlate007C_1K-PNG_NormalGL.png" id="4_8qhac"]
+[ext_resource type="Texture2D" uid="uid://b3ex4n44r8svs" path="res://assets/textures/ambientcg/diamond_plate_007c/DiamondPlate007C_1K-PNG_Roughness.png" id="5_f0a6f"]
+
+[resource]
+albedo_texture = ExtResource("1_2a832")
+metallic = 1.0
+metallic_texture = ExtResource("3_uu0yk")
+metallic_texture_channel = 4
+roughness_texture = ExtResource("5_f0a6f")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("4_8qhac")
+ao_enabled = true
+ao_texture = ExtResource("2_qnwq6")
+ao_texture_channel = 4
