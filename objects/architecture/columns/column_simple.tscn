@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cxo0l21otjopv"]
+
+[ext_resource type="PackedScene" uid="uid://07p6bedj2kue" path="res://assets/architecture/quaternies/modules/Column_Simple.gltf" id="1_a8bt0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cw3hl"]
+size = Vector3(0.507, 5, 0.975)
+
+[node name="ColumnSimple" type="StaticBody3D" unique_id=64788784]
+
+[node name="Visual" parent="." unique_id=1663090862 instance=ExtResource("1_a8bt0")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1972448982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -0.019)
+shape = SubResource("BoxShape3D_cw3hl")

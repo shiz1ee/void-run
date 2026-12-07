@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b15cauqbnf07o"]
+
+[ext_resource type="PackedScene" uid="uid://cetat50fvljdq" path="res://assets/architecture/quaternies/modules/Prop_Vent_Wide.gltf" id="1_0ljlx"]
+
+[node name="CeilingVentWide" type="Node3D" unique_id=1076530875]
+
+[node name="Mount" type="Node3D" parent="." unique_id=351310810]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+
+[node name="Visual" parent="Mount" unique_id=1529014113 instance=ExtResource("1_0ljlx")]

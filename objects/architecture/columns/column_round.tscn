@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dmaj8wqkeqfuf"]
+
+[ext_resource type="PackedScene" uid="uid://ct5vyrkbpouuq" path="res://assets/architecture/quaternies/modules/Column_Round.gltf" id="1_7dpor"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cw3hl"]
+height = 5.0
+radius = 0.4
+
+[node name="ColumnRound" type="StaticBody3D" unique_id=869534539]
+
+[node name="Visual" parent="." unique_id=1191425132 instance=ExtResource("1_7dpor")]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=381832658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("CylinderShape3D_cw3hl")
