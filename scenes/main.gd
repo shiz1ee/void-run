@@ -7,6 +7,10 @@ const TRANSITION_TEST = preload(
 	"res://testing/transition_test.tscn"
 )
 
+const RECOVERY_CHAMBER = preload(
+	"res://scenes/sectors/recovery/recovery_chamber.tscn"
+)
+
 func _ready() -> void:
 	SceneManager.setup(
 		$Game/World,
@@ -14,7 +18,7 @@ func _ready() -> void:
 		$TransitionUI/FadeRect
 	)
 	
-	await SceneManager.change_sector(CENTRAL_CONTROL)
+	await SceneManager.change_sector(RECOVERY_CHAMBER)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey:
