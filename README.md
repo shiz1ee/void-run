@@ -40,3 +40,14 @@ To install it locally:
 6. Generate a physiscs collision fro the main platform mesh,
    excluding the decorative cables.
 7. add the actual size 
+
+*Teleporter model configs*
+
+> I thought y'all might need ts.
+- Original main model dimensions: 5.787 x 2.392 x 4.149 m (XYZ)
+- Original dimensions including cables: 7.817 x 2.406 x 4.693 m (XYZ)
+- Visual position: (0.222, 0.064, -0.059)
+- Visual rotation: (0, 0, 0)
+- Visual scale: (0.70, 0.70, 0.70) [scaled it down cuz it was too big in my case]
+- Collision: Static Trimesh on the main platform mesh
+- Don't add collisions on the Decorative Cables

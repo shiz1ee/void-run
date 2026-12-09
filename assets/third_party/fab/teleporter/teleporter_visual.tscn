@@ -8,3 +8,6 @@ script = ExtResource("1_fpe1n")
 
 [node name="Visual" parent="." unique_id=1471114987 instance=ExtResource("2_ifjew")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.222, 0.064, -0.059)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=292164191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23692413, 0.40061533, -2.1994114e-05)
