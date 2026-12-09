@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cob3s8roybnwh"]
+
+[ext_resource type="Script" uid="uid://5lxr1s4gw1yq" path="res://assets/third_party/fab/teleporter/teleporter_test.gd" id="1_fpe1n"]
+[ext_resource type="PackedScene" uid="uid://dd8glcylgrtyd" path="res://assets/third_party/fab/teleporter/scene.gltf" id="2_ifjew"]
+
+[node name="TeleporterVisual" type="Node3D" unique_id=1386728104]
+script = ExtResource("1_fpe1n")
+
+[node name="Visual" parent="." unique_id=1471114987 instance=ExtResource("2_ifjew")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.222, 0.064, -0.059)

@@ -1,0 +1,285 @@
+[gd_scene format=3 uid="uid://dd1v7k8xoyh0c"]
+
+[ext_resource type="PackedScene" uid="uid://dmt1hc558r56a" path="res://objects/architecture/floors/floor_center_plate.tscn" id="1_5lf0q"]
+[ext_resource type="PackedScene" uid="uid://m20a32hsqgv3" path="res://objects/architecture/walls/wall_astra_flat.tscn" id="2_62rnw"]
+[ext_resource type="PackedScene" uid="uid://clr0w2jge1oos" path="res://objects/architecture/walls/wall_astra_cables.tscn" id="3_w3ioy"]
+[ext_resource type="PackedScene" uid="uid://br87xblcmluwl" path="res://objects/architecture/ceilings/ceiling_simple.tscn" id="4_w1c80"]
+[ext_resource type="PackedScene" uid="uid://c2y44hfol8ptg" path="res://objects/architecture/doors/door_frame_square.tscn" id="5_vsp80"]
+[ext_resource type="PackedScene" uid="uid://b15cauqbnf07o" path="res://objects/architecture/ventilation/ceiling_vent_wide.tscn" id="6_rcljk"]
+[ext_resource type="PackedScene" uid="uid://cgvdeuifmda30" path="res://objects/architecture/lighting/ceiling_light_wide.tscn" id="7_1r02d"]
+[ext_resource type="PackedScene" uid="uid://cywaq8lonmb0k" path="res://objects/architecture/lighting/emergency_light.tscn" id="8_big1w"]
+[ext_resource type="PackedScene" uid="uid://dmaj8wqkeqfuf" path="res://objects/architecture/columns/column_round.tscn" id="9_v81g8"]
+[ext_resource type="PackedScene" uid="uid://cxo0l21otjopv" path="res://objects/architecture/columns/column_simple.tscn" id="10_iv07q"]
+[ext_resource type="PackedScene" uid="uid://deigvklypl0si" path="res://assets/third_party/fab/teleporter/teleporter_test.tscn" id="11_y2lnj"]
+[ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://characters/player/player.tscn" id="12_3uboj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oy4le"]
+
+[sub_resource type="Sky" id="Sky_7n5fy"]
+sky_material = SubResource("ProceduralSkyMaterial_oy4le")
+
+[sub_resource type="Environment" id="Environment_chxeh"]
+background_mode = 1
+background_color = Color(0.0627451, 0.08627451, 0.12941177, 1)
+sky = SubResource("Sky_7n5fy")
+ambient_light_source = 2
+ambient_light_color = Color(0.65882355, 0.73333335, 0.84705883, 1)
+ambient_light_energy = 0.12
+reflected_light_source = 2
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.45
+glow_blend_mode = 0
+
+[node name="RecoveryChamber" type="Node3D" unique_id=1529089672]
+
+[node name="Geometry" type="Node3D" parent="." unique_id=526633401]
+
+[node name="Floors" type="Node3D" parent="Geometry" unique_id=1600615650]
+
+[node name="RecoveryFloor01" parent="Geometry/Floors" unique_id=1184647053 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="RecoveryFloor02" parent="Geometry/Floors" unique_id=173296092 instance=ExtResource("1_5lf0q")]
+
+[node name="RecoveryFloor03" parent="Geometry/Floors" unique_id=698318450 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="RecoveryFloor04" parent="Geometry/Floors" unique_id=1044070221 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="RecoveryFloor05" parent="Geometry/Floors" unique_id=241196718 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="RecoveryFloor06" parent="Geometry/Floors" unique_id=317111025 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="CorridorFloor01" parent="Geometry/Floors" unique_id=747989031 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="CorridorFloor02" parent="Geometry/Floors" unique_id=1547420802 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="AirlockFloor01" parent="Geometry/Floors" unique_id=827234542 instance=ExtResource("1_5lf0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+
+[node name="Walls" type="Node3D" parent="Geometry" unique_id=1486783432]
+
+[node name="RecoveryLeft01" parent="Geometry/Walls" unique_id=1197174958 instance=ExtResource("2_62rnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="RecoveryLeft02" parent="Geometry/Walls" unique_id=1355117542 instance=ExtResource("3_w3ioy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+
+[node name="RecoveryRight01" parent="Geometry/Walls" unique_id=973305704 instance=ExtResource("3_w3ioy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 0)
+
+[node name="RecoveryRight02" parent="Geometry/Walls" unique_id=581524116 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -4)
+
+[node name="RecoveryBack01" parent="Geometry/Walls" unique_id=1314944893 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 0, 2)
+
+[node name="RecoveryBack02" parent="Geometry/Walls" unique_id=1083713629 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2)
+
+[node name="RecoveryBack03" parent="Geometry/Walls" unique_id=1304908784 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 2)
+
+[node name="RecoveryFront01" parent="Geometry/Walls" unique_id=783014918 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, -6)
+
+[node name="RecoveryFront02" parent="Geometry/Walls" unique_id=1972695310 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, -6)
+
+[node name="CorridorRight01" parent="Geometry/Walls" unique_id=1639688028 instance=ExtResource("3_w3ioy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -8)
+
+[node name="CorridorRight02" parent="Geometry/Walls" unique_id=1044008275 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -12)
+
+[node name="CorridorLeft01" parent="Geometry/Walls" unique_id=899870596 instance=ExtResource("2_62rnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="CorridorLeft02" parent="Geometry/Walls" unique_id=853296190 instance=ExtResource("3_w3ioy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -12)
+
+[node name="AirlockLeft" parent="Geometry/Walls" unique_id=719611972 instance=ExtResource("2_62rnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -16)
+
+[node name="AirlockRight" parent="Geometry/Walls" unique_id=103804890 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -16)
+
+[node name="AirlockEndWall" parent="Geometry/Walls" unique_id=1878101752 instance=ExtResource("2_62rnw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -18)
+
+[node name="Ceilings" type="Node3D" parent="Geometry" unique_id=2018081571]
+
+[node name="RecoveryCeiling01" parent="Geometry/Ceilings" unique_id=1946355965 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5, 0)
+
+[node name="RecoveryCeiling02" parent="Geometry/Ceilings" unique_id=1129419135 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5, 0)
+
+[node name="RecoveryCeiling03" parent="Geometry/Ceilings" unique_id=652673899 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -4)
+
+[node name="RecoveryCeiling04" parent="Geometry/Ceilings" unique_id=1169302920 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5, -4)
+
+[node name="RecoveryCeiling05" parent="Geometry/Ceilings" unique_id=48452301 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5, -4)
+
+[node name="RecoveryCeiling06" parent="Geometry/Ceilings" unique_id=568370646 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="CorridorCeiling01" parent="Geometry/Ceilings" unique_id=1848912523 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -16)
+
+[node name="CorridorCeiling02" parent="Geometry/Ceilings" unique_id=252112591 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="AirlockCeiling01" parent="Geometry/Ceilings" unique_id=1044759938 instance=ExtResource("4_w1c80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -12)
+
+[node name="Structures" type="Node3D" parent="Geometry" unique_id=2064260679]
+
+[node name="RecoveryDoorFrame" parent="Geometry/Structures" unique_id=630498628 instance=ExtResource("5_vsp80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.2507834)
+
+[node name="AirlockDoorFrame2" parent="Geometry/Structures" unique_id=1127880487 instance=ExtResource("5_vsp80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="Ventilation" type="Node3D" parent="Geometry/Structures" unique_id=740131250]
+
+[node name="RecoveryVent01" parent="Geometry/Structures/Ventilation" unique_id=1076530875 instance=ExtResource("6_rcljk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.99, 0)
+
+[node name="RecoveryVent02" parent="Geometry/Structures/Ventilation" unique_id=2089687560 instance=ExtResource("6_rcljk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.99, 0)
+
+[node name="CorridorVent01" parent="Geometry/Structures/Ventilation" unique_id=101201702 instance=ExtResource("6_rcljk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.99, -10)
+
+[node name="AirlockVent01" parent="Geometry/Structures/Ventilation" unique_id=1001153449 instance=ExtResource("6_rcljk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.99, -17.2)
+
+[node name="Decorations" type="Node3D" parent="Geometry" unique_id=1641357442]
+
+[node name="Lighting" type="Node3D" parent="Geometry" unique_id=303801688]
+
+[node name="RecoveryLight01" parent="Geometry/Lighting" unique_id=732060505 instance=ExtResource("7_1r02d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.95, -2)
+
+[node name="Light" parent="Geometry/Lighting/RecoveryLight01" index="2" unique_id=93606866]
+light_energy = 0.7
+
+[node name="RecoveryLight02" parent="Geometry/Lighting" unique_id=1237119317 instance=ExtResource("7_1r02d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -2)
+
+[node name="Light" parent="Geometry/Lighting/RecoveryLight02" index="2" unique_id=93606866]
+light_energy = 0.7
+
+[node name="RecoveryLight03" parent="Geometry/Lighting" unique_id=2064562977 instance=ExtResource("7_1r02d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.95, -2)
+
+[node name="Light" parent="Geometry/Lighting/RecoveryLight03" index="2" unique_id=93606866]
+light_energy = 0.7
+
+[node name="CorridorLight01" parent="Geometry/Lighting" unique_id=1668815377 instance=ExtResource("7_1r02d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -8)
+
+[node name="Light" parent="Geometry/Lighting/CorridorLight01" index="2" unique_id=93606866]
+light_energy = 0.7
+
+[node name="CorridorLight02" parent="Geometry/Lighting" unique_id=504060657 instance=ExtResource("7_1r02d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -12)
+
+[node name="Light" parent="Geometry/Lighting/CorridorLight02" index="2" unique_id=93606866]
+light_energy = 0.3
+
+[node name="AirlockLight01" parent="Geometry/Lighting" unique_id=279033434 instance=ExtResource("7_1r02d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -16)
+
+[node name="Light" parent="Geometry/Lighting/AirlockLight01" index="2" unique_id=93606866]
+light_energy = 0.25
+
+[node name="EmergencyLights" type="Node3D" parent="Geometry/Lighting" unique_id=414835107]
+
+[node name="RecoveryEmergancy01" parent="Geometry/Lighting/EmergencyLights" unique_id=301026061 instance=ExtResource("8_big1w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.65, -5.9)
+
+[node name="CorridorEmergency01" parent="Geometry/Lighting/EmergencyLights" unique_id=1928032433 instance=ExtResource("8_big1w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 2.65, -12)
+
+[node name="AirlockEmergency01" parent="Geometry/Lighting/EmergencyLights" unique_id=1199983261 instance=ExtResource("8_big1w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 2.65, -16)
+
+[node name="AirlockEmergency02" parent="Geometry/Lighting/EmergencyLights" unique_id=789157361 instance=ExtResource("8_big1w")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9, 2.65, -16)
+
+[node name="Columns" type="Node3D" parent="Geometry" unique_id=1992417233]
+
+[node name="CornerColumns01" parent="Geometry/Columns" unique_id=869534539 instance=ExtResource("9_v81g8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
+
+[node name="CornerColumns02" parent="Geometry/Columns" unique_id=1092656959 instance=ExtResource("9_v81g8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+
+[node name="CornerColumns03" parent="Geometry/Columns" unique_id=2006009588 instance=ExtResource("9_v81g8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="CornerColumns04" parent="Geometry/Columns" unique_id=628820169 instance=ExtResource("9_v81g8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="CornerColumns05" parent="Geometry/Columns" unique_id=708271396 instance=ExtResource("9_v81g8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -18)
+
+[node name="CornerColumns06" parent="Geometry/Columns" unique_id=879493436 instance=ExtResource("9_v81g8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -18)
+
+[node name="SupportLeft01" parent="Geometry/Columns" unique_id=64788784 instance=ExtResource("10_iv07q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="SupportRight01" parent="Geometry/Columns" unique_id=1253991298 instance=ExtResource("10_iv07q")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -2)
+
+[node name="SupportBack01" parent="Geometry/Columns" unique_id=453599945 instance=ExtResource("10_iv07q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 2)
+
+[node name="SupportBack02" parent="Geometry/Columns" unique_id=1633149649 instance=ExtResource("10_iv07q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 2)
+
+[node name="SupportBack03" parent="Geometry/Columns" unique_id=1754892189 instance=ExtResource("10_iv07q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.8814011, 0, -9.991238)
+
+[node name="SupportBack04" parent="Geometry/Columns" unique_id=1889095432 instance=ExtResource("10_iv07q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.8, 0, -9.991)
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=1744769762]
+environment = SubResource("Environment_chxeh")
+
+[node name="InteractiveObjects" type="Node3D" parent="." unique_id=115079512]
+
+[node name="EmerencyTeleporter" parent="InteractiveObjects" unique_id=1386728104 instance=ExtResource("11_y2lnj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5, 0, -1.5)
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=2039081332]
+
+[node name="DefaultSpawn" type="Marker3D" parent="SpawnPoints" unique_id=1764540433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.1, 0.7)
+
+[node name="StoryTriggers" type="Node3D" parent="." unique_id=891093110]
+
+[node name="Audio" type="Node3D" parent="." unique_id=386975652]
+
+[node name="VFX" type="Node3D" parent="." unique_id=731441622]
+
+[node name="Player" parent="." unique_id=1565603305 instance=ExtResource("12_3uboj")]
+
+[editable path="Geometry/Lighting/RecoveryLight01"]
+[editable path="Geometry/Lighting/RecoveryLight02"]
+[editable path="Geometry/Lighting/RecoveryLight03"]
+[editable path="Geometry/Lighting/CorridorLight01"]
+[editable path="Geometry/Lighting/CorridorLight02"]
+[editable path="Geometry/Lighting/AirlockLight01"]

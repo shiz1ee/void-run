@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://b18eg7mwxbqj1"]
+
+[ext_resource type="Material" uid="uid://cyy6y2q11seqb" path="res://assets/materials/metal_032.tres" id="1_y4nns"]
+[ext_resource type="Material" uid="uid://bbrjefr8wyuux" path="res://assets/materials/metal_painted_white.tres" id="2_maksu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cw3hl"]
+size = Vector3(1.22, 0.36, 2.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chxeh"]
+size = Vector3(1.5, 0.09, 2.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7n5fy"]
+size = Vector3(1.16, 0.14, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oy4le"]
+size = Vector3(1.16, 0.14, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gvg0h"]
+size = Vector3(0.16, 0.27, 2.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oeyiv"]
+size = Vector3(0.16, 0.27, 2.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4rkwl"]
+size = Vector3(1.28, 0.15, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4cky1"]
+size = Vector3(1.28, 0.15, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pc7vv"]
+size = Vector3(0.11, 0.12, 2.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4tu33"]
+size = Vector3(1.05, 0.08, 2.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ljg3"]
+size = Vector3(0.65, 0.2, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f62tb"]
+size = Vector3(0.85, 0.06, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rei23"]
+size = Vector3(1.5, 0.65, 2.8)
+
+[node name="RecoveryCapsule" type="Node3D" unique_id=644199815]
+
+[node name="Base" type="StaticBody3D" parent="." unique_id=833306404]
+
+[node name="Chassis" type="Node3D" parent="Base" unique_id=305631745]
+
+[node name="MainHousing" type="MeshInstance3D" parent="Base/Chassis" unique_id=1433338695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+material_override = ExtResource("1_y4nns")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="UpperDeck" type="MeshInstance3D" parent="Base/Chassis" unique_id=790351094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_chxeh")
+
+[node name="HeadSupport" type="MeshInstance3D" parent="Base/Chassis" unique_id=1889754976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.9)
+material_override = ExtResource("1_y4nns")
+mesh = SubResource("BoxMesh_7n5fy")
+
+[node name="FootSupport" type="MeshInstance3D" parent="Base/Chassis" unique_id=711330177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.9)
+material_override = ExtResource("1_y4nns")
+mesh = SubResource("BoxMesh_oy4le")
+
+[node name="Armor" type="Node3D" parent="Base" unique_id=1339248562]
+
+[node name="SideArmorLeft" type="MeshInstance3D" parent="Base/Armor" unique_id=566690585]
+transform = Transform3D(0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 0, 0, 1, -0.64, 0.39, 0)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_gvg0h")
+
+[node name="SideArmorRight" type="MeshInstance3D" parent="Base/Armor" unique_id=2083432767]
+transform = Transform3D(0.9781476, -0.2079117, 0, 0.2079117, 0.9781476, 0, 0, 0, 1, 0.64, 0.39, 0)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_oeyiv")
+
+[node name="HeadPanel" type="MeshInstance3D" parent="Base/Armor" unique_id=1151745248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, -1.22)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_4rkwl")
+
+[node name="FootPanel" type="MeshInstance3D" parent="Base/Armor" unique_id=1997599126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 1.22)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_4cky1")
+
+[node name="RailLeft" type="MeshInstance3D" parent="Base/Armor" unique_id=1609603444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61, 0.63, 0)
+material_override = ExtResource("1_y4nns")
+mesh = SubResource("BoxMesh_pc7vv")
+
+[node name="RailRight" type="MeshInstance3D" parent="Base/Armor" unique_id=27645481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61, 0.63, 0)
+material_override = ExtResource("1_y4nns")
+mesh = SubResource("BoxMesh_pc7vv")
+
+[node name="Interior" type="Node3D" parent="Base" unique_id=1864253584]
+
+[node name="Mattress" type="MeshInstance3D" parent="Base/Interior" unique_id=1208065341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_4tu33")
+
+[node name="Headrest" type="MeshInstance3D" parent="Base/Interior" unique_id=1700024091]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 0.64109266, -0.8096044)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_5ljg3")
+
+[node name="Footpadding" type="MeshInstance3D" parent="Base/Interior" unique_id=1326832603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0.93)
+material_override = ExtResource("2_maksu")
+mesh = SubResource("BoxMesh_f62tb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Base" unique_id=1700120326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+shape = SubResource("BoxShape3D_rei23")
+
+[node name="CanopyAssembly" type="Node3D" parent="." unique_id=1516257075]
+
+[node name="Electronics" type="Node3D" parent="." unique_id=1963593184]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1325413886]
+
+[node name="Markers" type="Node3D" parent="." unique_id=441462392]

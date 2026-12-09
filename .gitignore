@@ -1,3 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+#Licensed third-party assets
+/assets/third_party/fap/
