@@ -21,6 +21,7 @@ var jump_buffer_timer: float = 0.0
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 
 signal interaction_succeeded
+signal fell
 #endregion
 
 func _ready():
@@ -40,8 +41,10 @@ func _unhandled_input(event):
 
 func _physics_process(delta: float):
 	if global_position.y < DEATH_HEIGHT:
-		GameState.reset_run()
-		get_tree().call_deferred("reload_current_scene")
+		if fell.has_connections():
+			fell.emit()
+		else:
+			get_tree().call_deferred("reload_current_scene")
 		return
 	
 	var input_direction_2D = Input.get_vector(
@@ -102,19 +105,9 @@ func _physics_process(delta: float):
 		jump_buffer_timer = 0.0
 	
 	move_and_slide()
-
-	if Input.is_action_just_pressed("shoot"):
-		shoot_bullet()
 	
 	if Input.is_action_just_pressed("interact"):
 		try_interact()
-
-func shoot_bullet():
-	const BULLET_3D = preload("uid://3mfvaiv0rjuq")
-	var new_bullet = BULLET_3D.instantiate()
-	%Marker3D.add_child(new_bullet)
-	
-	new_bullet.global_transform = %Marker3D.global_transform
 
 func spawn_at(spawn_transform: Transform3D) -> void:
 	global_transform = spawn_transform

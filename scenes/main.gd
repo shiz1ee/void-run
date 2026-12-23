@@ -9,12 +9,16 @@ const RECOVERY_CHAMBER = preload(
 )
 
 const RUN_SECONDS := 180.0
+const FALL_PENALTY := 5.0
 
 @onready var hud: Label = $Game/GameUI/RunHUD
 
 var time_left := 0.0
+var penalty_notice := 0.0
 
 func _ready() -> void:
+	$Game/Player.fell.connect(_on_player_fell)
+	
 	SceneManager.setup(
 		$Game/World,
 		$Game/Player,
@@ -55,6 +59,10 @@ func _process(delta: float) -> void:
 		GameState.TOTAL_CRYSTALS
 	]
 	
+	if penalty_notice > 0.0:
+		penalty_notice -= delta
+		hud.text += "    -5s"
+	
 	if time_left <= 0.0:
 		end_run()
 
@@ -67,3 +75,21 @@ func end_run() -> void:
 	await get_tree().create_timer(1.5).timeout
 	
 	get_tree().reload_current_scene()
+
+func _on_player_fell() -> void:
+	var spawn := SceneManager.active_sector.get_node(
+		"SpawnPoints/DefaultSpawn"
+	) as Marker3D
+	
+	$Game/Player.spawn_at(spawn.global_transform)
+	
+	if time_left <= 0.0:
+		return
+		
+	time_left = maxf(0.0, time_left - FALL_PENALTY)
+	
+	if time_left <= 0.0:
+		end_run()
+		return
+	
+	penalty_notice = 1.0
