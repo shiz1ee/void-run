@@ -79,6 +79,18 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_pul3x")
 size = Vector2(0.014, 0.02)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pul3x"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.1999998
+gravity = Vector3(0, -0.4, 0)
+scale_min = 0.59999996
+scale_max = 1.4
+color_ramp = SubResource("GradientTexture1D_vq46p")
+
 [node name="EmergencyTeleporter" type="Node3D" unique_id=656762425]
 script = ExtResource("1_erqsi")
 
@@ -146,6 +158,19 @@ preprocess = 2.4
 randomness = 0.35
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_vq46p")
+draw_pass_1 = SubResource("QuadMesh_vq46p")
+
+[node name="ArrivalBurst" type="GPUParticles3D" parent="Effects" unique_id=511177906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+cast_shadow = 0
+emitting = false
+amount = 80
+lifetime = 0.85
+one_shot = true
+explosiveness = 1.0
+randomness = 0.15
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_pul3x")
 draw_pass_1 = SubResource("QuadMesh_vq46p")
 
 [node name="Markers" type="Node3D" parent="." unique_id=2064175813]
