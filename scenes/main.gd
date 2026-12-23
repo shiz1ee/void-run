@@ -1,15 +1,18 @@
 extends Node
-const CENTRAL_CONTROL = preload(
-	"res://scenes/sectors/central_control/central_control.tscn"
-)
 
-const TRANSITION_TEST = preload(
-	"res://testing/transition_test.tscn"
+const CENTRAL_CONTROL = preload(
+    "res://scenes/sectors/central_control/central_control.tscn"
 )
 
 const RECOVERY_CHAMBER = preload(
-	"res://scenes/sectors/recovery/recovery_chamber.tscn"
+    "res://scenes/sectors/recovery/recovery_chamber.tscn"
 )
+
+const RUN_SECONDS := 180.0
+
+@onready var hud: Label = $Game/GameUI/RunHUD
+
+var time_left := 0.0
 
 func _ready() -> void:
 	SceneManager.setup(
@@ -18,16 +21,49 @@ func _ready() -> void:
 		$TransitionUI/FadeRect
 	)
 	
+	GameState.reset_run()
+	
+	hud.text = "Find the terminal at the end of the corridor"
+	
 	await SceneManager.change_sector(RECOVERY_CHAMBER)
+	
+	var terminal := SceneManager.active_sector.get_node(
+		"InteractiveObjects/StartTerminal/Interactable"
+	) as Interactable
+	
+	await terminal.interacted
+	
+	terminal.enabled = false
+	hud.text = " "
+	
+	await SceneManager.change_sector(CENTRAL_CONTROL)
+	
+	time_left = RUN_SECONDS
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.pressed and not event.echo:
-			if event.physical_keycode == KEY_T:
-				if SceneManager.is_transitioning:
-					return
-				
-				if SceneManager.active_sector.scene_file_path == CENTRAL_CONTROL.resource_path:
-					SceneManager.change_sector(TRANSITION_TEST)
-				else:
-					SceneManager.change_sector(CENTRAL_CONTROL)
+func _process(delta: float) -> void:
+	if time_left <= 0.0:
+		return
+	
+	time_left = maxf(0.0, time_left - delta)
+	
+	var seconds := ceili(time_left)
+	
+	hud.text = "%02d:%02d    CORES %d/%d" % [
+		floori(seconds / 60.0),
+		seconds % 60,
+		GameState.crystals_collected,
+		GameState.TOTAL_CRYSTALS
+	]
+	
+	if time_left <= 0.0:
+		end_run()
+
+func end_run() -> void:
+	hud.text = "CONTAINMENT FAILED"
+	
+	$Game/Player.set_physics_process(false)
+	$Game/Player.set_process_unhandled_input(false)
+	
+	await get_tree().create_timer(1.5).timeout
+	
+	get_tree().reload_current_scene()
