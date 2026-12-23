@@ -8,7 +8,7 @@ uniform float flow_speed = 0.7;
 uniform float band_count = 1.0;
 
 void fragment() {
-	float height = UV.y;
+	float height = UV.y * 2.0;
 	
 	float flow = sin(
 		(height * band_count + TIME * flow_speed) * TAU

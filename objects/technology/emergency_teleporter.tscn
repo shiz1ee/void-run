@@ -47,6 +47,38 @@ inner_radius = 0.76
 outer_radius = 0.78
 ring_segments = 8
 
+[sub_resource type="Gradient" id="Gradient_vq46p"]
+offsets = PackedFloat32Array(0, 0.13099632, 0.7214022, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vq46p"]
+gradient = SubResource("Gradient_vq46p")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vq46p"]
+emission_shape = 3
+emission_box_extents = Vector3(0.48, 0.02, 0.48)
+direction = Vector3(0, 1, 0)
+spread = 6.0
+initial_velocity_min = 0.55
+initial_velocity_max = 0.79999995
+gravity = Vector3(0, 0, 0)
+scale_min = 0.39999998
+color_ramp = SubResource("GradientTexture1D_vq46p")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pul3x"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.34901962, 0.96862745, 1, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_vq46p"]
+material = SubResource("StandardMaterial3D_pul3x")
+size = Vector2(0.014, 0.02)
+
 [node name="EmergencyTeleporter" type="Node3D" unique_id=656762425]
 script = ExtResource("1_erqsi")
 
@@ -104,6 +136,17 @@ mesh = SubResource("TorusMesh_chxeh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 material_override = ExtResource("4_vq46p")
 mesh = SubResource("TorusMesh_7n5fy")
+
+[node name="EnergyParticles" type="GPUParticles3D" parent="Effects" unique_id=857395825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+amount = 36
+lifetime = 2.4
+preprocess = 2.4
+randomness = 0.35
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_vq46p")
+draw_pass_1 = SubResource("QuadMesh_vq46p")
 
 [node name="Markers" type="Node3D" parent="." unique_id=2064175813]
 
