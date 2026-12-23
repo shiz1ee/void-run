@@ -5,8 +5,8 @@ extends AnimatableBody3D
 var elapsed := 0.0
 
 func _physics_process(delta: float) -> void:
-	if GameState.crystals_collected < 1:
-		return
+	#if GameState.crystals_collected < 1:
+	#	return
 	
 	elapsed += delta
 	
