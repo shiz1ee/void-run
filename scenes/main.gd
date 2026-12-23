@@ -14,9 +14,13 @@ const FALL_PENALTY := 5.0
 @onready var hud: Label = $Game/GameUI/RunHUD
 
 var time_left := 0.0
-var penalty_notice := 0.0
+
+@onready var penalty_label: Label = $Game/GameUI/PenaltyLabel
+
+var penalty_tween: Tween
 
 func _ready() -> void:
+	penalty_label.modulate.a = 0.0
 	$Game/Player.fell.connect(_on_player_fell)
 	
 	SceneManager.setup(
@@ -43,6 +47,7 @@ func _ready() -> void:
 	await SceneManager.change_sector(CENTRAL_CONTROL)
 	
 	time_left = RUN_SECONDS
+	penalty_label.modulate.a = 0.0
 
 func _process(delta: float) -> void:
 	if time_left <= 0.0:
@@ -58,10 +63,6 @@ func _process(delta: float) -> void:
 		GameState.crystals_collected,
 		GameState.TOTAL_CRYSTALS
 	]
-	
-	if penalty_notice > 0.0:
-		penalty_notice -= delta
-		hud.text += "    -5s"
 	
 	if time_left <= 0.0:
 		end_run()
@@ -92,4 +93,21 @@ func _on_player_fell() -> void:
 		end_run()
 		return
 	
-	penalty_notice = 1.0
+	show_penalty()
+
+func show_penalty() -> void:
+	if penalty_tween and penalty_tween.is_valid():
+		penalty_tween.kill()
+
+	penalty_label.modulate.a = 1.0
+
+	penalty_tween = create_tween()
+
+	penalty_tween.tween_interval(0.4)
+
+	penalty_tween.tween_property(
+		penalty_label,
+		"modulate:a",
+		0.0,
+		0.8
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

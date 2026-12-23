@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dbb7bok6i3ocr"]
 
 [ext_resource type="Texture2D" uid="uid://bb4nctt041oag" path="res://assets/textures/checkboard.png" id="1_0w4aa"]
+[ext_resource type="Script" uid="uid://b2ktfx1m4n16n" path="res://objects/technology/fake_landing.gd" id="2_0w4aa"]
 [ext_resource type="PackedScene" uid="uid://1ww4xnfan3wh" path="res://assets/space_station/computer-wide.glb" id="2_2ccmw"]
+[ext_resource type="Script" uid="uid://b4dgw2hc6vn2m" path="res://objects/technology/moving_platform.gd" id="2_ehp68"]
+[ext_resource type="AudioStream" uid="uid://dhv6pbppem4cm" path="res://audio/cat-laugh-meme-1.mp3" id="3_2ccmw"]
 [ext_resource type="PackedScene" uid="uid://usgnssfb4wmx" path="res://assets/space_station/table-display-planet.glb" id="3_bx1m5"]
 [ext_resource type="PackedScene" uid="uid://ccsftneiqsgys" path="res://assets/space_station/wall-pillar.glb" id="4_fav82"]
 [ext_resource type="PackedScene" uid="uid://c5fr2t16u6mtq" path="res://assets/space_station/container.glb" id="5_rcdul"]
@@ -16,6 +19,12 @@ albedo_color = Color(0.16078432, 0.13725491, 0.23137255, 1)
 albedo_texture = ExtResource("1_0w4aa")
 roughness = 0.8
 uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chxeh"]
+size = Vector3(2.6, 0.3, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cw3hl"]
+size = Vector3(2, 27.5, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sc4i"]
 albedo_color = Color(1, 0.7019608, 0.2784314, 1)
@@ -129,9 +138,24 @@ material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D18" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=174551216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.851513, -14.65863, 8.655294)
-use_collision = true
+layers = 2
 size = Vector3(2.6, 26, 2.6)
 material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="FakeLanding" type="Area3D" parent="MapGeometry/Parkour/CSGBox3D18" unique_id=1368203585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.8, 0)
+collision_layer = 2
+script = ExtResource("2_0w4aa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapGeometry/Parkour/CSGBox3D18/FakeLanding" unique_id=692463909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, 0)
+shape = SubResource("BoxShape3D_chxeh")
+
+[node name="Laugh" type="AudioStreamPlayer3D" parent="MapGeometry/Parkour/CSGBox3D18/FakeLanding" unique_id=1342559755]
+stream = ExtResource("3_2ccmw")
+volume_db = -5.0
+unit_size = 5.0
+max_distance = 18.0
 
 [node name="CSGBox3D28" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=643747253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0515132, -15.90863, 18.005295)
@@ -140,25 +164,25 @@ size = Vector3(9, 25.5, 3)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D13" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=228249026]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4484867, -13.258631, -14.594706)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.448, -12.76, -14.595)
 use_collision = true
 size = Vector3(1, 30, 5)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D20" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=505718627]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4515133, -12.258631, -18.394707)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.452, -11.86, -18.395)
 use_collision = true
 size = Vector3(2, 30, 3)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D14" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=983274475]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5484867, -14.65863, -8.194706)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.548, -14.36, -8.195)
 use_collision = true
 size = Vector3(1, 30, 5)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D15" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=297075713]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5484867, -14.258631, -11.194706)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.548, -13.56, -11.195)
 use_collision = true
 size = Vector3(1, 30, 5)
 material = SubResource("StandardMaterial3D_80nbo")
@@ -193,8 +217,20 @@ use_collision = true
 size = Vector3(1, 30, 5)
 material = SubResource("StandardMaterial3D_80nbo")
 
+[node name="MaintenanceStep01" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=724374299]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.55, -15.91, 6.9)
+use_collision = true
+size = Vector3(1, 30, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="MaintenanceStep02" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=779518133]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.55, -17.41, 10.8)
+use_collision = true
+size = Vector3(1, 30, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
 [node name="CSGBox3D12" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=612215009]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.451513, -16.05863, 9.805294)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.452, -16.35, 9.805)
 use_collision = true
 size = Vector3(4, 28, 3)
 material = SubResource("StandardMaterial3D_80nbo")
@@ -217,11 +253,17 @@ use_collision = true
 size = Vector3(1, 28, 1)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D27" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1392964225]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 28.151514, -12.60863, 7.005294)
-use_collision = true
+[node name="MovingPlatform" type="AnimatableBody3D" parent="MapGeometry/Parkour" unique_id=2084163428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.152, -12.609, 7.005)
+script = ExtResource("2_ehp68")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="MapGeometry/Parkour/MovingPlatform" unique_id=1392964225]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.0004863739, 0.00037002563, 0.0002937317)
 size = Vector3(2, 27.5, 2)
 material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapGeometry/Parkour/MovingPlatform" unique_id=1519217645]
+shape = SubResource("BoxShape3D_cw3hl")
 
 [node name="Decorations" type="Node3D" parent="." unique_id=1302938682]
 
