@@ -91,6 +91,7 @@ mesh = SubResource("CylinderMesh_7n5fy")
 
 [node name="BaseRing" type="MeshInstance3D" parent="Effects" unique_id=1965009312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
 material_override = ExtResource("4_vq46p")
 mesh = SubResource("TorusMesh_cw3hl")
 
