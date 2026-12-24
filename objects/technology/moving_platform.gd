@@ -10,6 +10,6 @@ func _physics_process(delta: float) -> void:
 	
 	elapsed += delta
 	
-	var weight := (1.0 - cos(elapsed * TAU / 5.0)) * 0.5
+	var weight := (1.0 - cos(elapsed * TAU / 4.2)) * 0.5
 	
 	position = start + Vector3(-2.5, 0.7, -1.8) * weight
