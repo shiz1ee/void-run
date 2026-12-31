@@ -1,24 +1,24 @@
 extends Node
 
-const CENTRAL_CONTROL = preload(
-    "res://scenes/sectors/central_control/central_control.tscn"
-)
+#region /// constants, variables and exports etc etc 
 
-const RECOVERY_CHAMBER = preload(
-    "res://scenes/sectors/recovery/recovery_chamber.tscn"
-)
+var time_left := 0.0
+var penalty_tween: Tween
+var exit_open := false
+var finished := false
+var run_time := 0.0
+var exit_zone: Area3D
+var exit_sign: Label3D
 
+const CENTRAL_CONTROL = preload("res://scenes/sectors/central_control/central_control.tscn")
+const RECOVERY_CHAMBER = preload("res://scenes/sectors/recovery/recovery_chamber.tscn")
 const RUN_SECONDS := 180.0
 const FALL_PENALTY := 5.0
 
 @onready var hud: Label = $Game/GameUI/RunHUD
-
-var time_left := 0.0
-
 @onready var penalty_label: Label = $Game/GameUI/PenaltyLabel
-
-var penalty_tween: Tween
-
+@onready var camera: Camera3D = $Game/Player/Camera3D
+#endregion
 func _ready() -> void:
 	penalty_label.modulate.a = 0.0
 	$Game/Player.fell.connect(_on_player_fell)
@@ -46,28 +46,74 @@ func _ready() -> void:
 	
 	await SceneManager.change_sector(CENTRAL_CONTROL)
 	
+	var arena := SceneManager.active_sector
+	
+	exit_zone = arena.get_node("ExitZone")
+	
+	exit_sign = arena.get_node(
+		"Decorations/ExitStation/Label3D6"
+	)
+	
+	exit_zone.monitoring = false
+	
+	exit_zone.get_node("ExitPad/Effects").set_active(false)
+	
+	exit_zone.body_entered.connect(_on_exit_entered)
+	
+	GameState.crystal_count_changed.connect(
+		_on_cores_changed
+	)
 	time_left = RUN_SECONDS
+	
 	penalty_label.modulate.a = 0.0
 
 func _process(delta: float) -> void:
-	if time_left <= 0.0:
+	if time_left <= 0.0 or finished:
 		return
+	
+	run_time += delta
 	
 	time_left = maxf(0.0, time_left - delta)
 	
+	var arena := SceneManager.active_sector as MeltdownArena
+	
+	if arena:
+		arena.update_alarm(
+			delta,
+			GameState.crystals_collected,
+			time_left
+		)
+	
 	var seconds := ceili(time_left)
 	
-	hud.text = "%02d:%02d    CORES %d/%d" % [
+	var clock := "%02d:%02d" % [
 		floori(seconds / 60.0),
-		seconds % 60,
-		GameState.crystals_collected,
-		GameState.TOTAL_CRYSTALS
+		seconds % 60
 	]
+	
+	if exit_open:
+		hud.text = clock + "    ESCAPE TO THE GREEN PLATFORM"
+	else:
+		hud.text = clock + "    CORES %d/%d" % [
+			GameState.crystals_collected,
+			GameState.TOTAL_CRYSTALS
+		]
+	update_warning()
 	
 	if time_left <= 0.0:
 		end_run()
 
 func end_run() -> void:
+	if finished:
+		return
+	finished = true
+	
+	camera.v_offset = 0.0
+	hud.add_theme_color_override(
+		"font_color",
+		Color("#ff5353")
+	)
+	
 	hud.text = "CONTAINMENT FAILED"
 	
 	$Game/Player.set_physics_process(false)
@@ -78,6 +124,8 @@ func end_run() -> void:
 	get_tree().reload_current_scene()
 
 func _on_player_fell() -> void:
+	if finished:
+		return
 	var spawn := SceneManager.active_sector.get_node(
 		"SpawnPoints/DefaultSpawn"
 	) as Marker3D
@@ -111,3 +159,89 @@ func show_penalty() -> void:
 		0.0,
 		0.8
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func update_warning() -> void:
+	var color := Color("#e4f6ff")
+	
+	if time_left <= 30.0:
+		color = Color("#ff5353")
+	elif time_left <= 60.0:
+		color = Color("#ffbe55")
+	
+	camera.v_offset = 0.0
+	
+	if time_left <= 10.0:
+		var pulse := 0.5 + 0.5 * cos(time_left * TAU)
+		
+		color = color.lerp(
+			Color("#ffb0a0"),
+			pulse
+		)
+		
+		var kick := maxf(
+			0.0,
+			1.0 - fposmod(-time_left, 1.0) * 5.0
+		)
+		
+		camera.v_offset = sin(time_left * 50.0) * kick * 0.012
+	
+	hud.add_theme_color_override("font_color", color)
+
+func _on_cores_changed(count: int, total: int) -> void:
+	if count < total or exit_open or finished:
+		return
+	if time_left <= 0.0:
+		return
+	
+	exit_open = true
+	
+	time_left = minf(time_left, 30.0)
+	
+	exit_sign.text = "EXTRACT HERE"
+	exit_sign.modulate = Color("#63FFAD")
+	
+	exit_zone.get_node("ExitPad/Effects").set_active(true)
+	
+	exit_zone.set_deferred("monitoring", true)
+
+
+func _on_exit_entered(body: Node3D) -> void:
+	if not body.is_in_group("player"):
+		return
+	
+	if finished or not exit_open or time_left <= 0.0:
+		return
+	
+	finished = true
+	
+	$Game/Player.set_physics_process(false)
+	$Game/Player.set_process_unhandled_input(false)
+	
+	camera.v_offset = 0.0
+	
+	penalty_label.hide()
+	
+	var burst := exit_zone.get_node_or_null(
+		"ExitPad/Effects/ArrivalBurst"
+	) as GPUParticles3D
+	
+	if burst:
+		burst.restart()
+	
+	hud.add_theme_color_override(
+		"font_color",
+		Color("#63FFAD")
+	)
+	
+	hud.text = "EXTRACTION SUCCESSFUL     %.2f s     [R] Retry" % run_time
+	
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not finished:
+		return
+
+	if event is InputEventKey:
+		if event.pressed and not event.echo:
+			if event.physical_keycode == KEY_R:
+				get_tree().reload_current_scene()
