@@ -29,7 +29,6 @@ func update_alarm(delta: float, cores: int, seconds: float) -> void:
 	phase += delta * (6.0 if seconds <= 10.0 else 3.0)
 	
 	var pulse := 0.5 + 0.5 * sin(phase)
-	6.0 if seconds <= 10.0 else 3.0
 	
 	key.light_energy = lerpf(0.8, 0.52, danger)
 	

@@ -57,9 +57,7 @@ func _ready() -> void:
 	exit_zone.monitoring = false
 	
 	exit_zone.get_node("ExitPad/Effects").set_active(false)
-	
-	exit_zone.body_entered.connect(_on_exit_entered)
-	
+		
 	GameState.crystal_count_changed.connect(
 		_on_cores_changed
 	)
@@ -68,40 +66,45 @@ func _ready() -> void:
 	penalty_label.modulate.a = 0.0
 
 func _process(delta: float) -> void:
-	if time_left <= 0.0 or finished:
+	if finished or time_left <= 0.0:
 		return
-	
+
 	run_time += delta
-	
 	time_left = maxf(0.0, time_left - delta)
-	
+
+	if time_left <= 0.0:
+		end_run()
+		return
+
 	var arena := SceneManager.active_sector as MeltdownArena
-	
+
 	if arena:
-		arena.update_alarm(
-			delta,
-			GameState.crystals_collected,
-			time_left
-		)
-	
+		arena.update_alarm(delta, GameState.crystals_collected, time_left)
+
+	update_warning()
+
 	var seconds := ceili(time_left)
-	
+
 	var clock := "%02d:%02d" % [
 		floori(seconds / 60.0),
 		seconds % 60
 	]
-	
-	if exit_open:
-		hud.text = clock + "    ESCAPE TO THE GREEN PLATFORM"
-	else:
+
+	if not exit_open:
 		hud.text = clock + "    CORES %d/%d" % [
 			GameState.crystals_collected,
 			GameState.TOTAL_CRYSTALS
 		]
-	update_warning()
-	
-	if time_left <= 0.0:
-		end_run()
+		return
+
+	if not exit_zone.overlaps_body($Game/Player):
+		hud.text = clock + "    ESCAPE TO THE GREEN PLATFORM"
+		return
+
+	hud.text = clock + "    [E] INITIATE EXTRACTION"
+
+	if Input.is_action_just_pressed("interact"):
+		extract_player()
 
 func end_run() -> void:
 	if finished:
@@ -205,10 +208,7 @@ func _on_cores_changed(count: int, total: int) -> void:
 	exit_zone.set_deferred("monitoring", true)
 
 
-func _on_exit_entered(body: Node3D) -> void:
-	if not body.is_in_group("player"):
-		return
-	
+func extract_player() -> void:
 	if finished or not exit_open or time_left <= 0.0:
 		return
 	
@@ -221,22 +221,29 @@ func _on_exit_entered(body: Node3D) -> void:
 	
 	penalty_label.hide()
 	
-	var burst := exit_zone.get_node_or_null(
-		"ExitPad/Effects/ArrivalBurst"
-	) as GPUParticles3D
-	
-	if burst:
-		burst.restart()
-	
 	hud.add_theme_color_override(
 		"font_color",
 		Color("#63FFAD")
 	)
 	
-	hud.text = "EXTRACTION SUCCESSFUL     %.2f s     [R] Retry" % run_time
+	hud.text = "EXTRACTION INITIATED"
+	
+	var burst := exit_zone.get_node(
+		"ExitPad/Effects/ArrivalBurst"
+	) as GPUParticles3D
+	
+	burst.restart()
+	
+	await get_tree().create_timer(0.65).timeout
+	
+	hud.text = "EXTRACTION SUCCESSFUL"
+	
+	await get_tree().create_timer(0.8).timeout
+	
+	hud.text = "EXTRACTION SUCCESSFUL     %.2f s       [R] Retry" % run_time
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
+	
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not finished:
 		return
